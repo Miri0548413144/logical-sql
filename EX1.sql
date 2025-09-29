@@ -36,10 +36,6 @@ CREATE NONCLUSTERED INDEX IX_SalesHeader_SalesPerson_Doc_Discount
 ON dbo.SalesHeader (SalesPersonCode, DocNum)
 INCLUDE (DocDiscount);
 
-CREATE NONCLUSTERED INDEX IX_SalesLine_Doc_LineSum2
-ON dbo.SalesLine (DocNum)
-INCLUDE (LineSum);
-
 --1
 SELECT [ItemCode], SUM([Qty]) as TotalQty, SUM([LineSum]) as TotalLineSum, count([DocNum]) as CountDocNum
 FROM [dbo].[SalesLine]
